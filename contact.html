@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact - Daniel</title>
+
+<link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+    <h1>Daniel<span>.</span></h1>
+</div>
+
+<!-- NAVBAR -->
+<nav>
+    <h2>Portfolio</h2>
+
+    <div class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="project.html">Projects</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="skill.html" >Skills</a>
+        <a href="cv.pdf" class="btn-cv" download>Download CV</a>
+    </div>
+
+    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+</nav>
+
+<!-- CONTACT SECTION -->
+<section class="contact">
+
+    <div class="contact-left">
+        <h5>• CONTACT ME</h5>
+
+        <h2>
+            Let’s work together <br>
+            <span>on your next project.</span>
+        </h2>
+
+        <p>Feel free to reach out anytime.</p>
+
+        <div class="contact-info">
+            <p><i class='bx bx-envelope'></i> bacongdaniel89@gmail.com</p>
+            <p><i class='bx bx-phone'></i> +63 9853225127</p>
+            <p><i class='bx bx-map'></i> Tambaling 2 Bolobolo El Salvador City</p>
+        </div>
+    </div>
+
+    <!-- FORM -->
+    <form class="contact-form" id="contactForm">
+        <h3>Send me a message</h3>
+
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="email" name="email" placeholder="Your Email" required>
+        <input type="text" name="subject" placeholder="Subject" required>
+        <textarea name="message" placeholder="Your Message" required></textarea>
+
+        <button type="submit" class="send-btn">Send Message →</button>
+    </form>
+
+</section>
+
+<!-- SOCIAL -->
+<section class="social-connect">
+
+    <div class="social-left">
+        <h3>Let's connect</h3>
+        <p>Follow me on social media</p>
+
+        <div class="social-icons">
+            <a href="https://github.com/yourusername" target="_blank">
+                <i class='bx bxl-github'></i>
+            </a>
+            <a href="#"><i class='bx bxl-linkedin'></i></a>
+            <a href="#"><i class='bx bxl-facebook'></i></a>
+            <a href="#"><i class='bx bxl-twitter'></i></a>
+        </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="social-right">
+        <p>
+            I'm always open to discussing new projects, creative ideas
+            or opportunities to be part of your visions.
+        </p>
+    </div>
+
+</section>
+
+<!-- EMAILJS -->
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+
+<!-- SCRIPT -->
+<script>
+/* MENU */
+function toggleMenu() {
+    let nav = document.getElementById("navLinks");
+    nav.style.display = (nav.style.display === "flex") ? "none" : "flex";
+}
+
+/* LOADER */
+window.addEventListener("load", () => {
+    const loader = document.getElementById("loader");
+    setTimeout(() => {
+        loader.style.display = "none";
+    }, 1000);
+});
+
+/* FADE ANIMATION */
+const faders = document.querySelectorAll('.fade-up');
+
+const fadeObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if(entry.isIntersecting){
+            entry.target.classList.add('show');
+        }
+    });
+});
+
+faders.forEach(el => fadeObserver.observe(el));
+
+/* EMAILJS */
+(function(){
+  emailjs.init("YOUR_PUBLIC_KEY");
+})();
+
+document.getElementById("contactForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    emailjs.sendForm("YOUR_SERVICE_ID", "YOUR_TEMPLATE_ID", this)
+    .then(() => {
+        alert("Message Sent Successfully!");
+        this.reset();
+    })
+    .catch(() => {
+        alert("Failed to send message.");
+    });
+});
+</script>
+
+</body>
+</html>
